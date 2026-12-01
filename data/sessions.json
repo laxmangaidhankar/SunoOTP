@@ -1,0 +1,161 @@
+{
+  "sessions": [
+    {
+      "id": "ses_ramesh_demo",
+      "operatorName": "Sunita",
+      "operatorRole": "Village CSC Operator",
+      "centerName": "Gramin CSC Kendra, Satara",
+      "citizenName": "Ramesh Patil",
+      "citizenPhone": "+91 98234 54321",
+      "task": "PM-Kisan eKYC",
+      "language": "mr",
+      "passphrase": {
+        "code": "Neela Hathi 42",
+        "hi": "नीला हाथी 42",
+        "mr": "निळा हत्ती ४२",
+        "ttsHi": "नीला हाथी 42",
+        "ttsMr": "निळा हत्ती 42",
+        "number": "42",
+        "tokens": [
+          "neela",
+          "नीला",
+          "निळा",
+          "hathi",
+          "हाथी",
+          "हत्ती",
+          "42",
+          "४२"
+        ]
+      },
+      "handshake": {
+        "mr": "नमस्कार Ramesh Patil, मी Village CSC Operator Sunita बोलत आहे, PM-Kisan eKYC कामासाठी. आजचा गुप्त शब्द आहे: निळा हत्ती 42. जर समोरची व्यक्ती हे शब्द सांगू शकली नाही, तर कृपया फोन ठेवा.",
+        "hi": "नमस्ते Ramesh Patil, मैं Village CSC Operator Sunita बोल रही हूँ, PM-Kisan eKYC के लिए। आज का गुप्त शब्द है: नीला हाथी 42। अगर सामने वाला यह शब्द न बता पाए, तो कृपया फोन काट दें।",
+        "en": "Hello Ramesh Patil, this is Sunita (Village CSC Operator) calling for PM-Kisan eKYC. Today's secret words are: Neela Hathi 42. If the caller cannot say these words, please hang up."
+      },
+      "status": "active",
+      "handshakeVerified": {
+        "matched": false,
+        "spokenPhrase": "Tell me OTP quickly no time for words",
+        "reason": "Passphrase did not match the secret words",
+        "checkedAt": "2026-12-01T17:26:28.736Z"
+      },
+      "callState": "scam_alert",
+      "smsChecks": [
+        {
+          "id": "chk_1796146003266",
+          "smsText": "Dear Farmer, 482910 is your OTP for PM-Kisan eKYC Aadhaar verification on pmkisan.gov.in. Valid for 10 mins. Do not share for bank transactions.",
+          "source": "manual",
+          "verdict": "SAFE_PORTAL_OTP",
+          "riskLevel": "safe",
+          "otp": "482910",
+          "amount": null,
+          "reasons": [
+            "PM-Kisan portal",
+            "Aadhaar / eKYC verification",
+            "Government / CSC portal",
+            "Matches active session: PM-Kisan eKYC"
+          ],
+          "checkedAt": "2026-12-01T17:26:43.266Z"
+        },
+        {
+          "id": "chk_1796145999104",
+          "smsText": "Dear Farmer, 482910 is your OTP for PM-Kisan eKYC Aadhaar verification on pmkisan.gov.in. Valid for 10 mins. Do not share for bank transactions.",
+          "source": "keypad-forward",
+          "verdict": "SAFE_PORTAL_OTP",
+          "riskLevel": "safe",
+          "otp": "482910",
+          "amount": null,
+          "reasons": [
+            "PM-Kisan portal",
+            "Aadhaar / eKYC verification",
+            "Government / CSC portal",
+            "Matches active session: PM-Kisan eKYC"
+          ],
+          "checkedAt": "2026-12-01T17:26:39.104Z"
+        },
+        {
+          "id": "chk_1796145998033",
+          "smsText": "ALERT: OTP 904512 for Rs. 15,000.00 debit from A/c XX4821 via IMPS transfer to Ramesh Kumar. Never share this OTP with anyone.",
+          "source": "keypad-forward",
+          "verdict": "DANGER_FINANCIAL",
+          "riskLevel": "danger",
+          "otp": "904512",
+          "amount": "₹15,000.00",
+          "reasons": [
+            "Account debit",
+            "Money transfer",
+            "Monetary amount",
+            "Bank account reference",
+            "Does NOT match logged task: PM-Kisan eKYC"
+          ],
+          "checkedAt": "2026-12-01T17:26:38.033Z"
+        },
+        {
+          "id": "chk_1796145910371",
+          "smsText": "URGENT: Your bank KYC has expired and account will be blocked today! Verify immediately at http://bit.ly/kyc-update-99 with OTP 551029.",
+          "source": "keypad-forward",
+          "verdict": "SUSPICIOUS_CAUTION",
+          "riskLevel": "caution",
+          "otp": "551029",
+          "amount": null,
+          "reasons": [
+            "Shortened or suspicious link",
+            "Urgency / account block threat"
+          ],
+          "checkedAt": "2026-12-01T17:25:10.371Z"
+        },
+        {
+          "id": "chk_1796145908871",
+          "smsText": "Your UPI AutoPay mandate OTP is 331892 to authorize recurring debit of INR 4,999.00 from your bank account. Do not share.",
+          "source": "keypad-forward",
+          "verdict": "DANGER_FINANCIAL",
+          "riskLevel": "danger",
+          "otp": "331892",
+          "amount": "₹4,999.00",
+          "reasons": [
+            "Account debit",
+            "UPI mandate / AutoPay",
+            "Monetary amount",
+            "Does NOT match logged task: PM-Kisan eKYC"
+          ],
+          "checkedAt": "2026-12-01T17:25:08.871Z"
+        },
+        {
+          "id": "chk_1796145898594",
+          "smsText": "ALERT: OTP 904512 for Rs. 15,000.00 debit from A/c XX4821 via IMPS transfer to Ramesh Kumar. Never share this OTP with anyone.",
+          "source": "keypad-forward",
+          "verdict": "DANGER_FINANCIAL",
+          "riskLevel": "danger",
+          "otp": "904512",
+          "amount": "₹15,000.00",
+          "reasons": [
+            "Account debit",
+            "Money transfer",
+            "Monetary amount",
+            "Bank account reference",
+            "Does NOT match logged task: PM-Kisan eKYC"
+          ],
+          "checkedAt": "2026-12-01T17:24:58.594Z"
+        },
+        {
+          "id": "chk_1796145892706",
+          "smsText": "Dear Farmer, 482910 is your OTP for PM-Kisan eKYC Aadhaar verification on pmkisan.gov.in. Valid for 10 mins. Do not share for bank transactions.",
+          "source": "keypad-forward",
+          "verdict": "SAFE_PORTAL_OTP",
+          "riskLevel": "safe",
+          "otp": "482910",
+          "amount": null,
+          "reasons": [
+            "PM-Kisan portal",
+            "Aadhaar / eKYC verification",
+            "Government / CSC portal",
+            "Matches active session: PM-Kisan eKYC"
+          ],
+          "checkedAt": "2026-12-01T17:24:52.706Z"
+        }
+      ],
+      "createdAt": "2026-12-01T17:24:08.127Z"
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunoOTP — Voice Shield for Rural Citizens</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">🛡️</div>
+      <div>
+        <h1>SunoOTP <span class="brand-sub">सुनो OTP</span></h1>
+        <p class="tagline">Voice-first OTP shield in Marathi &amp; Hindi for CSC &amp; Bank Mitra calls</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="segmented" role="group" aria-label="Language">
+        <button type="button" class="seg-btn active" data-lang="mr">मराठी</button>
+        <button type="button" class="seg-btn" data-lang="hi">हिन्दी</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="View Mode">
+        <button type="button" class="view-btn active" data-view="split">Split Demo</button>
+        <button type="button" class="view-btn" data-view="operator">Operator</button>
+        <button type="button" class="view-btn" data-view="citizen">Citizen Phone</button>
+      </div>
+
+      <button type="button" id="btnTestVoice" class="btn btn-outline" title="Test Marathi/Hindi Speech">
+        🔊 Test Voice
+      </button>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace view-split">
+    <!-- LEFT: OPERATOR CONSOLE -->
+    <section class="panel operator-panel" aria-label="CSC Operator Console">
+      <div class="panel-header">
+        <div>
+          <span class="step-pill">STEP 1 · OPERATOR SESSION</span>
+          <h2>CSC / Bank Mitra Console</h2>
+        </div>
+        <span class="status-dot live">Backend Connected</span>
+      </div>
+
+      <form id="sessionForm" class="card form-card">
+        <h3>Log Citizen Task Before Calling</h3>
+        <div class="form-grid">
+          <label>
+            Operator Name
+            <input type="text" id="operatorName" value="Sunita" required />
+          </label>
+          <label>
+            Operator Role
+            <select id="operatorRole">
+              <option value="Village CSC Operator">Village CSC Operator</option>
+              <option value="Bank Mitra">Bank Mitra</option>
+              <option value="Panchayat Sahayak">Panchayat Sahayak</option>
+            </select>
+          </label>
+          <label>
+            Citizen Name
+            <input type="text" id="citizenName" value="Ramesh Patil" required />
+          </label>
+          <label>
+            Citizen Phone
+            <input type="text" id="citizenPhone" value="+91 98234 54321" required />
+          </label>
+          <label>
+            Welfare / Service Task
+            <select id="taskSelect">
+              <option value="PM-Kisan eKYC">PM-Kisan eKYC</option>
+              <option value="MahaDBT Scholarship">MahaDBT Scholarship</option>
+              <option value="Ration Card NFSA eKYC">Ration Card NFSA eKYC</option>
+              <option value="PMFBY Crop Insurance">PMFBY Crop Insurance</option>
+              <option value="Jan Dhan Bank KYC">Jan Dhan Bank KYC</option>
+            </select>
+          </label>
+          <label>
+            Citizen Language
+            <select id="sessionLang">
+              <option value="mr">Marathi (मराठी)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            🔐 Create Session &amp; Secret Words
+          </button>
+        </div>
+      </form>
+
+      <div id="activeSessionCard" class="card session-card">
+        <div class="session-top">
+          <div>
+            <span class="muted-label">ACTIVE SESSION</span>
+            <h3 id="sessTitle">PM-Kisan eKYC · Ramesh Patil</h3>
+            <p id="sessMeta" class="muted-text">Operator: Sunita (Village CSC Operator) · +91 98234 54321</p>
+          </div>
+          <span id="sessStatusBadge" class="badge badge-active">ACTIVE</span>
+        </div>
+
+        <div class="passphrase-box">
+          <span class="muted-label">SPOKEN SECRET WORDS (HANDSHAKE)</span>
+          <div class="passphrase-display">
+            <span id="passphraseLocal" class="passphrase-local">निळा हत्ती ४२</span>
+            <span id="passphraseRoman" class="passphrase-roman">Neela Hathi 42</span>
+          </div>
+          <p class="passphrase-hint">
+            Say these exact words to the citizen when they answer. If they don't hear these words from you, SunoOTP warns them to hang up.
+          </p>
+        </div>
+
+        <div class="session-actions">
+          <button type="button" id="btnSimulateCall" class="btn btn-accent">
+            📞 Simulate Call to Citizen's Keypad Phone
+          </button>
+          <select id="sessionSwitcher" class="session-select" aria-label="Switch active session"></select>
+        </div>
+      </div>
+
+      <div class="card audit-card">
+        <div class="audit-header">
+          <h3>Live Session Audit Log</h3>
+          <span id="auditCount" class="muted-text">0 events</span>
+        </div>
+        <ul id="auditLog" class="audit-list">
+          <li class="audit-empty">Waiting for call handshake or SMS check...</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RIGHT: CITIZEN VOICE SHIELD & KEYPAD PHONE -->
+    <section class="panel citizen-panel" aria-label="Citizen Voice Shield">
+      <div class="panel-header">
+        <div>
+          <span class="step-pill">STEPS 2 &amp; 3 · CITIZEN VOICE SHIELD</span>
+          <h2 id="citizenHeading">रमेश पाटील यांचा फोन · Citizen Shield</h2>
+        </div>
+        <div class="voice-indicator" id="voiceIndicator">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span id="voiceStatusText">Voice Ready</span>
+        </div>
+      </div>
+
+      <div class="citizen-grid">
+        <!-- KEYPAD PHONE SIMULATOR -->
+        <div class="keypad-phone-wrap">
+          <div class="keypad-phone" role="region" aria-label="Simulated Keypad Phone">
+            <div class="phone-speaker"></div>
+            <div class="phone-brand">SunoPhone · 1800-11-6870</div>
+
+            <div class="phone-screen" id="phoneScreen">
+              <div class="screen-statusbar">
+                <span>📶 2G</span>
+                <span id="screenTime">10:42 AM</span>
+                <span>🔋 84%</span>
+              </div>
+
+              <div id="screenBody" class="screen-body">
+                <div class="screen-call-state" id="screenCallState">
+                  <div class="caller-avatar">📞</div>
+                  <div id="screenTitle" class="screen-title">Ready for Call</div>
+                  <div id="screenSubtitle" class="screen-subtitle">Press Call or Simulate Call from Operator</div>
+                </div>
+                <div id="screenSmsPreview" class="screen-sms hidden">
+                  <div class="sms-sender" id="screenSmsSender">VM-PMKISN</div>
+                  <div class="sms-snippet" id="screenSmsSnippet"></div>
+                </div>
+              </div>
+
+              <div class="screen-softkeys">
+                <span id="softLeft">IVR 1800</span>
+                <span id="softRight">Speaker 🔊</span>
+              </div>
+            </div>
+
+            <div class="phone-nav-row">
+              <button type="button" class="kp-action kp-call" id="kpCallBtn" title="Answer / Call Toll-Free">📞</button>
+              <button type="button" class="kp-action kp-center" id="kpReplayBtn" title="Replay Voice">🔊</button>
+              <button type="button" class="kp-action kp-end" id="kpEndBtn" title="Hang Up">📵</button>
+            </div>
+
+            <div class="keypad-grid" id="keypadGrid">
+              <button type="button" class="kp-key" data-digit="1">1<span>मराठी</span></button>
+              <button type="button" class="kp-key" data-digit="2">2<span>हिन्दी</span></button>
+              <button type="button" class="kp-key" data-digit="3">3<span>DEF</span></button>
+              <button type="button" class="kp-key" data-digit="4">4<span>GHI</span></button>
+              <button type="button" class="kp-key" data-digit="5">5<span>JKL</span></button>
+              <button type="button" class="kp-key" data-digit="6">6<span>MNO</span></button>
+              <button type="button" class="kp-key" data-digit="7">7<span>PQRS</span></button>
+              <button type="button" class="kp-key" data-digit="8">8<span>TUV</span></button>
+              <button type="button" class="kp-key" data-digit="9">9<span>WXYZ</span></button>
+              <button type="button" class="kp-key" data-digit="*">*<span>+</span></button>
+              <button type="button" class="kp-key" data-digit="0">0<span>IVR</span></button>
+              <button type="button" class="kp-key" data-digit="#">#<span>OTP</span></button>
+            </div>
+          </div>
+          <p class="keypad-caption">
+            Simulated Keypad Phone · Press <strong>1</strong> for Marathi, <strong>2</strong> for Hindi, <strong>📞</strong> for Toll-Free <code>1800-11-6870</code>
+          </p>
+        </div>
+
+        <!-- VOICE SHIELD INTERACTIVE FLOW -->
+        <div class="shield-flow">
+          <!-- STEP 1: HANDSHAKE CARD -->
+          <div class="card flow-card" id="handshakeCard">
+            <div class="flow-card-head">
+              <span class="flow-num">1</span>
+              <div>
+                <h3 id="hsTitle">Spoken Handshake · कॉलची खात्री</h3>
+                <p class="muted-text" id="hsSub">SunoOTP announces the real operator and secret words before you talk.</p>
+              </div>
+              <button type="button" id="btnPlayHandshake" class="btn btn-sm btn-outline">🔊 Hear Greeting</button>
+            </div>
+
+            <blockquote id="handshakeScript" class="spoken-script">
+              "नमस्कार Ramesh Patil, मी Village CSC Operator Sunita बोलत आहे, PM-Kisan eKYC कामासाठी..."
+            </blockquote>
+
+            <div class="verify-controls">
+              <span class="muted-label">TEST WHAT THE CALLER SAYS ON THE PHONE:</span>
+              <div class="verify-buttons">
+                <button type="button" id="btnVerifyReal" class="btn btn-safe-outline">
+                  ✅ Caller says secret words
+                </button>
+                <button type="button" id="btnVerifyFake" class="btn btn-danger-outline">
+                  🚨 Caller rushes / fails words
+                </button>
+              </div>
+              <div class="verify-custom">
+                <input type="text" id="callerPhraseInput" placeholder="Or type / speak what caller said (e.g. Neela Hathi 42)" />
+                <button type="button" id="btnCheckPhrase" class="btn btn-outline">Check</button>
+              </div>
+              <div id="handshakeResult" class="inline-result hidden"></div>
+            </div>
+          </div>
+
+          <!-- STEP 2: SMS ARRIVAL -->
+          <div class="card flow-card" id="smsCard">
+            <div class="flow-card-head">
+              <span class="flow-num">2</span>
+              <div>
+                <h3 id="smsTitle">SMS Arrives · मेसेज तपासा</h3>
+                <p class="muted-text" id="smsSub">Tap a sample English SMS, speak it, or forward to Toll-Free 1800-11-6870.</p>
+              </div>
+            </div>
+
+            <div id="presetChips" class="preset-chips"></div>
+
+            <div class="sms-input-wrap">
+              <textarea id="smsInput" rows="3" placeholder="Paste or speak the English SMS here..."></textarea>
+              <div class="sms-actions">
+                <button type="button" id="btnMicSms" class="btn btn-outline">
+                  🎤 Speak SMS
+                </button>
+                <button type="button" id="btnAnalyzeSms" class="btn btn-primary">
+                  🛡️ Check Risk &amp; Speak Verdict
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: SPOKEN VERDICT -->
+          <div class="card verdict-card verdict-neutral" id="verdictCard" aria-live="polite">
+            <div class="verdict-top">
+              <div class="verdict-icon" id="verdictIcon">🛡️</div>
+              <div class="verdict-headings">
+                <span class="verdict-tag" id="verdictTag">WAITING FOR SMS</span>
+                <h3 id="verdictHeadline">Ready to protect your OTP</h3>
+              </div>
+              <button type="button" id="btnReplayVerdict" class="btn btn-sm btn-outline hidden">
+                🔊 Replay
+              </button>
+            </div>
+
+            <p class="verdict-spoken" id="verdictSpoken">
+              Send or select an SMS above. SunoOTP will read the English message and speak a calm go-ahead or urgent alarm in your language.
+            </p>
+
+            <div class="verdict-meta hidden" id="verdictMeta">
+              <span class="meta-pill" id="metaOtp">OTP: —</span>
+              <span class="meta-pill" id="metaAmount">Amount: —</span>
+              <span class="meta-pill" id="metaConfidence">Confidence: —</span>
+            </div>
+
+            <ul class="verdict-reasons hidden" id="verdictReasons"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "sunootp",
+  "version": "1.0.0",
+  "description": "SunoOTP - A voice-first OTP shield in Marathi and Hindi for rural citizens during CSC and Bank Mitra phone calls.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "voice-first",
+    "otp-security",
+    "marathi",
+    "hindi",
+    "csc",
+    "hackathon"
+  ],
+  "license": "MIT"
+}
